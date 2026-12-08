@@ -155,9 +155,6 @@
 .library-lspbio-content { padding-bottom: .75rem; overflow-wrap: anywhere; }
 .library-lspbio-content > :first-child { margin-top: 0; }
 .library-lspbio-content > :last-child { margin-bottom: 0; }
-.library-lspbio-content ol { padding-inline-start: 1.6rem; }
-.library-lspbio-content li + li { margin-top: .55rem; }
-.library-lspbio-content img { display: block; width: min(100%, 42rem); height: auto; border-radius: .55rem; }
 .library-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lesson-library .library-download {
     display: inline-flex;

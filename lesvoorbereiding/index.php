@@ -146,8 +146,7 @@ foreach ($lessons as $key => $lesson) {
 }
 
 $countLabel = static fn (int $count): string => $count . ($count === 1 ? ' les' : ' lessen');
-$lspBioGuide = $rootLink . 'index.php?page=' . rawurlencode('biologie serious play/lspbio.md');
-$lspBioImage = $rootLink . 'index.php?file=' . rawurlencode('media/lspbio-werkwijze.webp');
+$lspBioQuestions = require dirname(__DIR__) . '/website/lspbio-questions.php';
 ?>
 <!doctype html>
 <html lang="nl">
@@ -266,20 +265,17 @@ $lspBioImage = $rootLink . 'index.php?file=' . rawurlencode('media/lspbio-werkwi
                                         <a class="library-download" href="<?= escape($downloadPrefix . rawurlencode($key)) ?>" aria-label="<?= escape($linkLabel . ' – ' . $lesson['title'] . ', ' . "$level $theme " . $lesson['code']) ?>"><?= escape($linkLabel) ?></a>
                                     <?php endforeach; ?>
                                 </div>
-                                <?php if (isset($lesson['files']['Les A'])): ?>
+                                <?php
+                                $topic = preg_replace('/^(?:basis|basistof)\h+\d+\h+/iu', '', $lesson['title']);
+                                $specificKey = "$level $theme {$lesson['code']} $topic";
+                                $questions = $lspBioQuestions[$specificKey] ?? $lspBioQuestions[$topic] ?? null;
+                                ?>
+                                <?php if (isset($lesson['files']['Les A']) && $questions !== null): ?>
                                     <details class="library-lspbio">
                                         <summary>LSPbio-vraag bij Les A <span class="library-visually-hidden">– <?= escape($lesson['title']) ?></span></summary>
                                         <div class="library-lspbio-content">
-                                            <p>Kies uit het lesdoeldocument van Les A één proces, verband of begrip dat leerlingen met een model kunnen uitleggen. Oefen zo nodig eerst met het geven van een betekenis aan één steen. Leg voelbaar verschillende stenen klaar en gebruik een contrasterende ondergrond.</p>
-                                            <ol>
-                                                <li><strong>Bouwvraag stellen.</strong> De leraar kiest een leerdoel bij <em><?= escape($lesson['title']) ?></em> en vraagt: ‘Hoe kun je met bouwstenen laten zien wat er gebeurt en hoe de onderdelen samenhangen?’ De leerlingen benoemen welk verband ze willen laten zien.</li>
-                                                <li><strong>Bouwen.</strong> Iedere leerling bouwt een eigen model en geeft de onderdelen en verbindingen een betekenis. De leraar geeft bouwtijd en stelt open vragen.</li>
-                                                <li><strong>Delen.</strong> Iedereen vertelt wat het model laat zien en benoemt ook de plaats en vorm van de onderdelen. De leraar geeft iedereen een beurt en nodigt uit tot doorvragen.</li>
-                                                <li><strong>Reflecteren en bijstellen.</strong> De leraar laat de leerlingen hun uitleg vergelijken met de lesstof of een waarneming. Iedere leerling past zo nodig het model aan en vertelt wat het model wel en niet laat zien.</li>
-                                            </ol>
-                                            <img src="<?= escape($lspBioImage) ?>" width="1200" height="800" loading="lazy"
-                                                 alt="Vier scènes met een vijvermodel: de leraar stelt een bouwvraag, een leerling bouwt, licht het model toe aan klasgenoten en past het aan na vergelijking met het lesboek.">
-                                            <p><a href="<?= escape($lspBioGuide) ?>">Lees de volledige LSPbio-werkwijze</a></p>
+                                            <p><strong>Bouwvraag</strong><br><?= escape($questions[0]) ?></p>
+                                            <p><strong>Reflectievraag</strong><br><?= escape($questions[1]) ?></p>
                                         </div>
                                     </details>
                                 <?php endif; ?>
