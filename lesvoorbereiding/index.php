@@ -16,22 +16,21 @@ $levels = [
     'HAVO' => ['Havo', ['havo/havo.md']],
     'GT' => ['Vmbo GT', ['gt/gt.md']],
     'BK' => ['Vmbo Basis & Kader', ['b/b.md', 'k/k.md']],
+    'B' => ['Vmbo Basis', ['b/b.md']],
+    'K' => ['Vmbo Kader', ['k/k.md']],
 ];
 $downloads = [];
 $bundles = [];
-foreach ($levels as $level => [$label]) {
-    foreach (['', 'Les A', 'Les B'] as $variant) {
-        $suffix = $variant === '' ? '' : " $variant";
-        $key = $level . $suffix;
-        $filename = "Lesdoelen $key.docx";
-        $path = __DIR__ . '/' . $filename;
+foreach (['HAVO', 'GT', 'BK'] as $level) {
+    $label = $levels[$level][0];
+    foreach (['Les A', 'Les B'] as $variant) {
+        $key = "$level $variant";
+        $filename = "Lesdoelen $key.pdf";
+        $path = dirname(__DIR__) . '/output/pdf/' . $filename;
         if (!is_link($path) && is_file($path) && is_readable($path)) {
             $downloads[$key] = ['path' => $path, 'name' => $filename];
-            $bundles[$level][$variant] = ['key' => $key, 'label' => $label . $suffix];
+            $bundles[$level][$variant] = ['key' => $key, 'label' => "$label $variant"];
         }
-    }
-    if (isset($bundles[$level]['Les A'], $bundles[$level]['Les B'])) {
-        unset($bundles[$level]['']);
     }
 }
 $themeTitles = [];
@@ -51,6 +50,9 @@ foreach ($levels as $level => [$label, $indexes]) {
         }
     }
 
+    if ($level === 'B' || $level === 'K') {
+        continue;
+    }
     $levelPath = __DIR__ . '/' . $level;
     if (is_link($levelPath)) {
         continue;
@@ -75,10 +77,22 @@ foreach ($levels as $level => [$label, $indexes]) {
             $downloads[$key] = ['path' => $path, 'name' => $name];
             $variant = $parts[3] ?? '';
             $basename = "$level $theme {$parts[1]} {$parts[2]} lesdoel.docx";
-            $lessonKey = "$level/$theme/$basename";
+            $lessonLevel = $level;
+            if ($level === 'BK' && $theme === 'T8') {
+                $lessonLevel = 'B';
+            } elseif ($level === 'BK' && $theme === 'T9') {
+                $lessonLevel = in_array($parts[2], [
+                    'Het zintuigenstelsel',
+                    'Zien, horen en je evenwicht bewaren',
+                    'Voelen, ruiken en proeven',
+                    'De ogen',
+                    'De oren',
+                ], true) ? 'B' : 'K';
+            }
+            $lessonKey = "$lessonLevel/$theme/$basename";
             $lessons[$lessonKey] ??= [
                 'name' => $basename,
-                'level' => $level,
+                'level' => $lessonLevel,
                 'theme' => $theme,
                 'code' => $parts[1],
                 'title' => $parts[2],
@@ -100,7 +114,10 @@ if (isset($_GET['download'])) {
         exit('Lesdoeldocument niet gevonden.');
     }
     $stat = fstat($file);
-    header('Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    $mime = str_ends_with($download['name'], '.pdf')
+        ? 'application/pdf'
+        : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    header('Content-Type: ' . $mime);
     header("Content-Disposition: attachment; filename*=UTF-8''" . rawurlencode($download['name']));
     if ($stat !== false) {
         header('Content-Length: ' . $stat['size']);
@@ -120,6 +137,13 @@ $groups = [];
 $resultCount = 0;
 $documentCount = 0;
 
+$matchingLevels = match ($levelFilter) {
+    'BK' => ['BK', 'B', 'K'],
+    'B' => ['BK', 'B'],
+    'K' => ['BK', 'K'],
+    default => [$levelFilter],
+};
+
 foreach ($lessons as $key => $lesson) {
     if (isset($lesson['files']['Les A'], $lesson['files']['Les B'])) {
         unset($lesson['files']['']);
@@ -127,11 +151,15 @@ foreach ($lessons as $key => $lesson) {
     $documentCount += count($lesson['files']);
     $level = $lesson['level'];
     $theme = $lesson['theme'];
-    if (($levelFilter !== '' && $level !== $levelFilter) || ($themeFilter !== '' && $theme !== $themeFilter)) {
+    if (($levelFilter !== '' && !in_array($level, $matchingLevels, true)) || ($themeFilter !== '' && $theme !== $themeFilter)) {
         continue;
     }
     $headings = $themeTitles[$level][$theme] ?? [];
-    $search = mb_strtolower($lesson['name'] . ' ' . $levels[$level][0] . ' ' . implode(' ', $headings));
+    $levelNames = $levels[$level][0];
+    if (in_array($level, ['B', 'K'], true)) {
+        $levelNames .= ' ' . $levels['BK'][0];
+    }
+    $search = mb_strtolower($lesson['name'] . ' ' . $levelNames . ' ' . implode(' ', $headings));
     foreach ($terms as $term) {
         if (preg_match('/^([tbops])\d+$/D', $term)) {
             if ($term !== strtolower($theme) && $term !== strtolower($lesson['code'])) {
@@ -146,7 +174,6 @@ foreach ($lessons as $key => $lesson) {
 }
 
 $countLabel = static fn (int $count): string => $count . ($count === 1 ? ' les' : ' lessen');
-$lspBioQuestions = require dirname(__DIR__) . '/website/lspbio-questions.php';
 ?>
 <!doctype html>
 <html lang="nl">
@@ -192,7 +219,7 @@ $lspBioQuestions = require dirname(__DIR__) . '/website/lspbio-questions.php';
                     <?php foreach ($variants as $bundle): ?>
                         <li>
                             <a class="library-download" href="<?= escape($downloadPrefix . rawurlencode($bundle['key'])) ?>">
-                                Download <?= escape($bundle['label']) ?> (.docx)
+                                Download <?= escape($bundle['label']) ?> (.pdf)
                             </a>
                         </li>
                     <?php endforeach; ?>
@@ -265,20 +292,6 @@ $lspBioQuestions = require dirname(__DIR__) . '/website/lspbio-questions.php';
                                         <a class="library-download" href="<?= escape($downloadPrefix . rawurlencode($key)) ?>" aria-label="<?= escape($linkLabel . ' – ' . $lesson['title'] . ', ' . "$level $theme " . $lesson['code']) ?>"><?= escape($linkLabel) ?></a>
                                     <?php endforeach; ?>
                                 </div>
-                                <?php
-                                $topic = preg_replace('/^(?:basis|basistof)\h+\d+\h+/iu', '', $lesson['title']);
-                                $specificKey = "$level $theme {$lesson['code']} $topic";
-                                $questions = $lspBioQuestions[$specificKey] ?? $lspBioQuestions[$topic] ?? null;
-                                ?>
-                                <?php if (isset($lesson['files']['Les A']) && $questions !== null): ?>
-                                    <details class="library-lspbio">
-                                        <summary>LSPbio-vraag bij Les A <span class="library-visually-hidden">– <?= escape($lesson['title']) ?></span></summary>
-                                        <div class="library-lspbio-content">
-                                            <p><strong>Bouwvraag</strong><br><?= escape($questions[0]) ?></p>
-                                            <p><strong>Reflectievraag</strong><br><?= escape($questions[1]) ?></p>
-                                        </div>
-                                    </details>
-                                <?php endif; ?>
                             </li>
                         <?php endforeach; ?>
                     </ul>

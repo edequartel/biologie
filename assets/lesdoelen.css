@@ -150,12 +150,6 @@
 .library-lesson-code { color: var(--library-muted); font-size: .875rem; font-weight: 700; }
 .library-lesson-title { font-weight: 630; overflow-wrap: anywhere; }
 .library-downloads { display: flex; flex-wrap: wrap; gap: .4rem; }
-.library-lspbio { grid-column: 2 / -1; min-width: 0; border-top: 1px solid var(--library-line); }
-.library-lspbio summary { display: list-item; box-sizing: border-box; padding-block: .5rem; color: var(--library-action); }
-.library-lspbio-content { padding-bottom: .75rem; overflow-wrap: anywhere; }
-.library-lspbio-content > :first-child { margin-top: 0; }
-.library-lspbio-content > :last-child { margin-bottom: 0; }
-.library-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lesson-library .library-download {
     display: inline-flex;
     align-items: center;
