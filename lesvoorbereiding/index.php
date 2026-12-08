@@ -147,7 +147,7 @@ foreach ($lessons as $key => $lesson) {
 
 $countLabel = static fn (int $count): string => $count . ($count === 1 ? ' les' : ' lessen');
 $lspBioGuide = $rootLink . 'index.php?page=' . rawurlencode('biologie serious play/lspbio.md');
-$lspBioImage = $rootLink . assetUrl('assets/lspbio-werkwijze.webp');
+$lspBioImage = $rootLink . 'index.php?file=' . rawurlencode('media/lspbio-werkwijze.webp');
 ?>
 <!doctype html>
 <html lang="nl">

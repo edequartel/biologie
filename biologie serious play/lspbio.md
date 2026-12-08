@@ -2,9 +2,11 @@
 
 ## Doel in de biologieles
 
-Met LEGO® Serious Play® laten leerlingen zien hoe zij denken dat een biologisch proces werkt. Ze geven de stenen een betekenis, leggen uit hoe de onderdelen samenhangen en toetsen hun uitleg aan de lesstof. Zo kan de leraar horen welke verbanden leerlingen al begrijpen en waar ze hun model nog moeten bijstellen.
+**Lesdoel:** Na de bouwronde kun je met je LEGO®-model uitleggen hoe een biologisch proces werkt. Je benoemt wat de onderdelen voorstellen, laat zien hoe ze samenhangen en stelt je uitleg bij met behulp van de lesstof of een waarneming.
 
-De leraar gebruikt *Building Better Learning Double-Page-Spreads.pdf* van Liam Isaac als handleiding bij het ontwerpen en begeleiden van de les. Gebruik hoofdstuk 1 (p. 18–31) voor de vier fasen, hoofdstuk 3 (p. 54–73) voor de oefenronde en de lesvoorbeelden vanaf p. 94 om een bouwvraag aan het eigen leerdoel aan te passen. De paginanummers zijn die van het boek. [Bekijk het boek bij de uitgever](https://serious.global/shop/buy/books/building-better-learning-using-lego-serious-play/).
+De leraar gebruikt je uitleg om te zien welke verbanden je al begrijpt en welke nog aandacht vragen.
+
+![De vier fasen met een vijvermodel: de leraar stelt een bouwvraag, een leerling bouwt, deelt de uitleg met klasgenoten en past het model aan na vergelijking met de lesstof.](../media/lspbio-werkwijze.webp)
 
 ## Voorbereiding en oefenronde
 
