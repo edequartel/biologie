@@ -102,13 +102,10 @@ $home = !$catalogue && $page === 'README.md' && $selected
 <header class="navbar navbar-light">
     <div class="container-xl site-header">
         <a class="navbar-brand" href="index.php"><span class="brand-mark" aria-hidden="true">B</span> Biologie <span class="brand-detail">voor Bartiméus</span></a>
-        <div class="site-header-actions">
-            <div class="reading-controls" role="group" aria-label="Leesinstellingen">
-                <button class="btn" type="button" id="text-size" aria-pressed="false">Grotere tekst</button>
-                <button class="btn" type="button" id="contrast" aria-pressed="false">Hoog contrast</button>
-                <button class="btn" type="button" id="theme" aria-pressed="false">Donker thema</button>
-            </div>
-            <a class="btn btn-outline-primary" href="index.php?page=<?= rawurlencode($lspBioPage) ?>" <?= !$catalogue && $page === $lspBioPage ? 'aria-current="page"' : '' ?>>LEGO Serious Play bio (LSPbio)</a>
+        <div class="reading-controls" aria-label="Leesinstellingen">
+            <button class="btn" type="button" id="text-size" aria-pressed="false">Grotere tekst</button>
+            <button class="btn" type="button" id="contrast" aria-pressed="false">Hoog contrast</button>
+            <button class="btn" type="button" id="theme" aria-pressed="false">Donker thema</button>
         </div>
     </div>
 </header>
@@ -125,6 +122,7 @@ $home = !$catalogue && $page === 'README.md' && $selected
             <?php if (isset($documents[$entry])): ?>
             <a class="nav-item" href="index.php?page=<?= rawurlencode($entry) ?>" <?= !$catalogue && $page === $entry ? 'aria-current="page"' : '' ?>><?= escape($groups[$documents[$entry]['group']] ?? $documents[$entry]['title']) ?></a>
             <?php endif; endforeach; ?>
+            <a class="nav-item" href="index.php?page=<?= rawurlencode($lspBioPage) ?>" <?= !$catalogue && $page === $lspBioPage ? 'aria-current="page"' : '' ?>>LEGO Serious Play bio (LSPbio)</a>
         </nav>
         <form action="index.php" method="get" role="search" class="search-form">
             <label for="search">Zoek op titel of bestandsnaam</label>
