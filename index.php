@@ -54,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 $documents = documents();
+$lspBioPage = 'biologie serious play/lspbio.md';
 $page = movedContentPath(is_string($_GET['page'] ?? null) ? $_GET['page'] : 'README.md');
 $themesAscending = ($_GET['themas'] ?? null) === 'oplopend';
 $selected = $documents[$page] ?? null;
@@ -80,7 +81,7 @@ if (!$selected && !$catalogue) {
     http_response_code(404);
 }
 $title = $catalogue ? 'Alle lesmaterialen' : ($section !== '' ? $sectionNames[$section] : ($selected['title'] ?? 'Pagina niet gevonden'));
-$groups = ['algemeen' => 'Algemeen', 'b' => 'Basis', 'k' => 'Kader', 'bk' => 'Niveaukeuze', 'gt' => 'Gemengd theoretisch', 'havo' => 'Havo', 'openlessen' => 'Open lessen', 'lesplanning' => 'Lesplanning', 'media' => 'Media'];
+$groups = ['algemeen' => 'Algemeen', 'b' => 'Basis', 'k' => 'Kader', 'bk' => 'Niveaukeuze', 'gt' => 'Gemengd theoretisch', 'havo' => 'Havo', 'openlessen' => 'Open lessen', 'lesplanning' => 'Lesplanning', 'media' => 'Media', 'biologie serious play' => 'LSPbio'];
 $matches = array_filter($documents, static fn ($item, $path) => $query === '' || mb_stripos($item['title'] . ' ' . $path, $query) !== false, ARRAY_FILTER_USE_BOTH);
 $home = !$catalogue && $page === 'README.md' && $selected
     ? homepageContent((string) file_get_contents(contentPath($page))) : null;
@@ -101,10 +102,13 @@ $home = !$catalogue && $page === 'README.md' && $selected
 <header class="navbar navbar-light">
     <div class="container-xl site-header">
         <a class="navbar-brand" href="index.php"><span class="brand-mark" aria-hidden="true">B</span> Biologie <span class="brand-detail">voor Bartiméus</span></a>
-        <div class="reading-controls" aria-label="Leesinstellingen">
-            <button class="btn" type="button" id="text-size" aria-pressed="false">Grotere tekst</button>
-            <button class="btn" type="button" id="contrast" aria-pressed="false">Hoog contrast</button>
-            <button class="btn" type="button" id="theme" aria-pressed="false">Donker thema</button>
+        <div class="site-header-actions">
+            <div class="reading-controls" role="group" aria-label="Leesinstellingen">
+                <button class="btn" type="button" id="text-size" aria-pressed="false">Grotere tekst</button>
+                <button class="btn" type="button" id="contrast" aria-pressed="false">Hoog contrast</button>
+                <button class="btn" type="button" id="theme" aria-pressed="false">Donker thema</button>
+            </div>
+            <a class="btn btn-outline-primary" href="index.php?page=<?= rawurlencode($lspBioPage) ?>" <?= !$catalogue && $page === $lspBioPage ? 'aria-current="page"' : '' ?>>LEGO Serious Play bio (LSPbio)</a>
         </div>
     </div>
 </header>

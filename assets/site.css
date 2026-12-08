@@ -9,7 +9,8 @@ a:hover { color: #0b3526; }
 .navbar-brand { color: var(--bio-green); gap: .6rem; font-size: 1.5rem; }
 .brand-mark { display: grid; place-items: center; background: var(--bio-green); color: white; width: 2.6rem; height: 2.6rem; border-radius: .7rem .7rem .7rem 0; }
 .brand-detail { font-size: .85rem; font-weight: 400; }
-.reading-controls { display: flex; gap: .5rem; flex-wrap: wrap; }
+.site-header-actions, .reading-controls { display: flex; gap: .5rem; flex-wrap: wrap; }
+.site-header-actions { justify-content: flex-end; margin-inline-start: auto; }
 .btn { min-height: 44px; font-size: 1rem; }
 .btn-primary { background: var(--bio-green); border-color: var(--bio-green); }
 .btn-outline-primary { color: var(--bio-green); border-color: var(--bio-green); }
