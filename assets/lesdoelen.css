@@ -145,11 +145,20 @@
 .lesson-library .library-group-header h3 { margin: 0; color: var(--library-text); font-size: 1.1rem; }
 .library-group-code { display: inline-block; margin-right: .5rem; color: var(--library-action); font-size: .875rem; font-weight: 750; }
 .library-list { list-style: none; margin: 0; padding: 0; }
-.library-list li { display: grid; grid-template-columns: minmax(2.3rem, auto) minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding: .48rem 1rem; }
-.library-list li + li { border-top: 1px solid var(--library-line); }
+.library-list > li { display: grid; grid-template-columns: minmax(2.3rem, auto) minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding: .48rem 1rem; }
+.library-list > li + li { border-top: 1px solid var(--library-line); }
 .library-lesson-code { color: var(--library-muted); font-size: .875rem; font-weight: 700; }
 .library-lesson-title { font-weight: 630; overflow-wrap: anywhere; }
 .library-downloads { display: flex; flex-wrap: wrap; gap: .4rem; }
+.library-lspbio { grid-column: 2 / -1; min-width: 0; border-top: 1px solid var(--library-line); }
+.library-lspbio summary { display: list-item; box-sizing: border-box; padding-block: .5rem; color: var(--library-action); }
+.library-lspbio-content { padding-bottom: .75rem; overflow-wrap: anywhere; }
+.library-lspbio-content > :first-child { margin-top: 0; }
+.library-lspbio-content > :last-child { margin-bottom: 0; }
+.library-lspbio-content ol { padding-inline-start: 1.6rem; }
+.library-lspbio-content li + li { margin-top: .55rem; }
+.library-lspbio-content img { display: block; width: min(100%, 42rem); height: auto; border-radius: .55rem; }
+.library-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lesson-library .library-download {
     display: inline-flex;
     align-items: center;
@@ -203,7 +212,7 @@
 }
 @media (max-width: 30rem) {
     .library-search { grid-template-columns: minmax(0, 1fr); }
-    .library-list li { grid-template-columns: auto minmax(0, 1fr); }
+    .library-list > li { grid-template-columns: auto minmax(0, 1fr); }
     .library-downloads { grid-column: 2; }
 }
 @media (forced-colors: active) {
