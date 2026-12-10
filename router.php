@@ -6,7 +6,6 @@ if (in_array($path, [
     '/assets/lesdoelen.css',
     '/assets/site.js',
     '/assets/theme.js',
-    '/assets/Dutch Instruction Model Infographic.png',
     '/assets/Instructiemodel_Biologie_Bartimeus_definitief.pdf',
 ], true)) {
     return false;
