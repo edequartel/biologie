@@ -211,6 +211,16 @@ $countLabel = static fn (int $count): string => $count . ($count === 1 ? ' les' 
         <p class="library-total"><strong><?= $documentCount ?></strong> Word-documenten</p>
     </div>
 
+    <section class="library-reference" aria-labelledby="instructiemodel">
+        <h2 id="instructiemodel">Instructiemodel biologie</h2>
+        <a href="<?= $rootLink ?>assets/Instructiemodel_Biologie_Bartimeus_definitief.pdf">
+            <img src="<?= $rootLink ?>assets/Dutch%20Instruction%20Model%20Infographic.png"
+                 width="1536" height="1024"
+                 alt="Schema van voorbereiding, voorkennis ophalen, uitleg, begrip controleren, samen en zelfstandig oefenen, beoordeling en feedback. LSPbio staat apart als optie.">
+            <span>Open het instructiemodel (PDF)</span>
+        </a>
+    </section>
+
     <?php if ($bundles): ?>
         <section class="library-bundles" aria-labelledby="bundels">
             <h2 id="bundels">Alle lessen per niveau</h2>

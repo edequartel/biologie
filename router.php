@@ -1,7 +1,14 @@
 <?php
 // Router for the PHP development server. Only public assets bypass index.php.
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
-if (in_array($path, ['/assets/site.css', '/assets/lesdoelen.css', '/assets/site.js', '/assets/theme.js'], true)) {
+if (in_array($path, [
+    '/assets/site.css',
+    '/assets/lesdoelen.css',
+    '/assets/site.js',
+    '/assets/theme.js',
+    '/assets/Dutch Instruction Model Infographic.png',
+    '/assets/Instructiemodel_Biologie_Bartimeus_definitief.pdf',
+], true)) {
     return false;
 }
 if (in_array($path, ['/lesvoorbereiding/', '/lesvoorbereiding/index.php'], true)) {
